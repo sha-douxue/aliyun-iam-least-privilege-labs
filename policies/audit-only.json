@@ -1,0 +1,25 @@
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "oss:ListBuckets",
+      "Resource": "acs:oss:*:*:*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "oss:ListObjects",
+      "Resource": "acs:oss:*:*:REPLACE_WITH_YOUR_BUCKET/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["oss:GetObject", "oss:GetObjectAcl"],
+      "Resource": "acs:oss:*:*:REPLACE_WITH_YOUR_BUCKET/private/*"
+    },
+    {
+      "Effect": "Deny",
+      "Action": ["oss:GetObject", "oss:GetObjectAcl"],
+      "Resource": "acs:oss:*:*:REPLACE_WITH_YOUR_BUCKET/public/*"
+    }
+  ]
+}

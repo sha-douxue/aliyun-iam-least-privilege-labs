@@ -1,0 +1,9 @@
+{
+  "_comment": "整改前的错误配置：挂了阿里云系统内置的管理员全权限策略。仅作对照记录，不是要应用的策略。",
+  "policy": "AdministratorAccess",
+  "policyType": "系统策略",
+  "effect": "允许对所有云资源执行所有操作（账号级超级管理员）",
+  "risk": "凭证一旦泄露，攻击者可获得整个账号的控制权",
+  "finding": "过度授权 / 超级管理员身份，是访问分析器优先标记的高风险项",
+  "remediation": "见 policies/audit-fix-list-buckets-only.json：解绑全权限，替换为只含 oss:ListBuckets 的最小权限策略"
+}

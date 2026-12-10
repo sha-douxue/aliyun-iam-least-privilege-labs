@@ -1,0 +1,10 @@
+# 本地环境文件
+.DS_Store
+Thumbs.db
+*.swp
+
+# 敏感文件兜底：即使误建了密钥文件也不会被提交
+*accesskey*
+*secret*.txt
+*.env
+credentials*.json
