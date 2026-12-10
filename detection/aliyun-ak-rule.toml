@@ -1,0 +1,18 @@
+# gitleaks 自定义规则：检测阿里云 AccessKey ID
+#
+# 阿里云长期 AccessKey ID 以 LTAI 开头，后面跟 16 位以上字母数字。
+# 用法：
+#   gitleaks detect --no-git --source <目录> --config aliyun-ak-rule.toml --verbose
+#
+# 注意（8.30.x 版本）：
+#   - 扫描普通文件夹必须加 --no-git，否则按 Git 仓库扫描会假报"没发现"
+#   - Windows 跨盘符请用绝对路径，不要依赖 cd
+
+title = "Aliyun AccessKey Detection"
+
+[[rules]]
+id = "aliyun-ak-custom"
+description = "Detect Aliyun AccessKey ID"
+regex = '''LTAI[0-9a-zA-Z]{16,30}'''
+secretGroup = 0
+keywords = ["LTAI"]

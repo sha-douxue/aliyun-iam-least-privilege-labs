@@ -1,0 +1,14 @@
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Action": "sts:AssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+        "RAM": [
+          "acs:ram::REPLACE_WITH_YOUR_ACCOUNT_ID:root"
+        ]
+      }
+    }
+  ]
+}
